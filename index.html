@@ -169,6 +169,12 @@
                     <div id="moyasarContainer">
                         <div class="mysr-form"></div>
                     </div>
+
+                    <!-- صندوق عرض سبب الخطأ التقني إن وجد -->
+                    <div id="moyasarErrorBox" class="hidden p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs space-y-1">
+                        <div class="font-extrabold">⚠️ تعذر إكمال جلسة الدفع:</div>
+                        <div id="moyasarErrorText" class="leading-relaxed"></div>
+                    </div>
                 </div>
 
             </aside>
@@ -454,6 +460,9 @@
         function mountMoyasar(amountHalalas) {
             clearTimeout(initTimer);
             const container = document.getElementById('moyasarContainer');
+            const errBox = document.getElementById('moyasarErrorBox');
+            const errText = document.getElementById('moyasarErrorText');
+            if (errBox) errBox.classList.add('hidden');
 
             if (amountHalalas <= 0) {
                 container.innerHTML = `
@@ -484,7 +493,15 @@
                     apple_pay: {
                         country: 'SA',
                         label: 'متجر ركيزة التجريبي',
-                        validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate'
+                        validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate',
+                        version: 3
+                    },
+                    on_failure: function (error) {
+                        if (errBox && errText) {
+                            errBox.classList.remove('hidden');
+                            const msg = (error && (error.message || JSON.stringify(error))) || 'فشل التحقق من جلسة Apple Pay في وضع الاختبار.';
+                            errText.textContent = msg;
+                        }
                     }
                 });
             }, 150);
