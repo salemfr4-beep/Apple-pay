@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر ركيزة | أجهزة وملحقات تقنية</title>
+    <!-- تحميل Tailwind CSS للتصميم المتجاوب -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- خط Tajawal العربي العصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* إخفاء شريط التمرير مع بقاء التمرير فعالاً */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* زر Apple Pay القياسي الجاهز للربط */
+        .apple-pay-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border-radius: 12px;
+            height: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+        .apple-pay-btn:hover {
+            background-color: #1c1c1e;
+            transform: translateY(-1px);
+        }
+        .apple-pay-btn:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex flex-col min-h-screen">
+
+    <!-- شريط علوي للإعلانات -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        شحن سريع لجميع مناطق المملكة • الدفع الآمن عبر Apple Pay ومدى
+    </div>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- الشعار -->
+            <a href="#" class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-sm">
+                    م
+                </div>
+                <div>
+                    <span class="font-extrabold text-lg sm:text-xl text-slate-900 block leading-none">متجر النخبة</span>
+                    <span class="text-[11px] text-slate-500">تقنية وإكسسوارات أصلية</span>
+                </div>
+            </a>
+
+            <!-- تصنيفات سريعة (سطح المكتب) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-600">
+                <button onclick="filterCategory('all')" class="cat-btn text-indigo-600 transition" data-cat="all">الكل</button>
+                <button onclick="filterCategory('audio')" class="cat-btn hover:text-indigo-600 transition" data-cat="audio">الصوتيات</button>
+                <button onclick="filterCategory('power')" class="cat-btn hover:text-indigo-600 transition" data-cat="power">الشواحن والطاقة</button>
+                <button onclick="filterCategory('accessories')" class="cat-btn hover:text-indigo-600 transition" data-cat="accessories">ملحقات ذكية</button>
+            </nav>
+
+            <!-- زر السلة -->
+            <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2.5 bg-slate-100 hover:bg-slate-200/80 text-slate-900 px-4 py-2.5 rounded-xl font-bold text-sm transition">
+                <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                <span class="hidden sm:inline">السلة</span>
+                <span id="cartCountBadge" class="bg-indigo-600 text-white text-xs font-extrabold w-5 h-5 rounded-full flex items-center justify-center">
+                    0
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <!-- قسم البانر الترحيبي (Hero) -->
+    <section class="bg-gradient-to-l from-slate-900 via-slate-800 to-indigo-950 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-xl space-y-4 text-center md:text-right">
+                <span class="inline-block px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold">
+                    تشكيلة 2026 الجديدة
+                </span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                    أحدث الإكسسوارات التقنية بتجربة شراء فائقة السرعة
+                </h1>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                    اطلب منتجاتك المفضلة وأتمم الدفع بلمسة واحدة عبر Apple Pay أو بطاقة مدى مع توصيل سريع لباب منزلك.
+                </p>
+                <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <a href="#productsSection" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition">
+                        تصفح المنتجات
+                    </a>
+                    <button onclick="toggleCartDrawer(true)" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm backdrop-blur-xs transition">
+                        إتمام الطلب الحالي
+                    </button>
+                </div>
+            </div>
+
+            <!-- بطاقة عرض مميزة -->
+            <div class="w-full max-w-sm bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 text-center space-y-3">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-indigo-500/20 flex items-center justify-center text-4xl">
+                    🎧
+                </div>
+                <div class="text-xs text-indigo-300 font-bold">الأكثر مبيعاً هذا الأسبوع</div>
+                <h3 class="text-lg font-bold">سماعة برو عازلة للضوضاء</h3>
+                <p class="text-xs text-slate-300">بطارية تدوم 30 ساعة • شحن سريع USB-C</p>
+                <div class="text-2xl font-extrabold text-white pt-1">1.00 <span class="text-xs font-normal">ر.س</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المنتجات -->
+    <main id="productsSection" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10">
+        <!-- أزرار الفلترة للجوال وسطح المكتب -->
+        <div class="flex items-center justify-between flex-wrap gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-900">منتجات المتجر</h2>
+                <p class="text-sm text-slate-500">اختر المنتجات وأضفها للسلة لتجربة صفحة الدفع</p>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="filterCategory('all')" class="mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition" data-cat="all">الكل</button>
+                <button onclick="filterCategory('audio')" class="mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition" data-cat="audio">الصوتيات</button>
+                <button onclick="filterCategory('power')" class="mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition" data-cat="power">الشواحن</button>
+                <button onclick="filterCategory('accessories')" class="mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition" data-cat="accessories">ملحقات</button>
+            </div>
+        </div>
+
+        <!-- شبكة المنتجات -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم توليد بطاقات المنتجات عبر JavaScript -->
+        </div>
+    </main>
+
+    <!-- الفوتر -->
+    <footer class="bg-white border-t border-slate-200 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+            <div>© 2026 متجر النخبة — جميع الحقوق محفوظة</div>
+            <div class="flex items-center gap-4">
+                <span>سياسة الاسترجاع</span>
+                <span>•</span>
+                <span>سياسة الخصوصية</span>
+                <span>•</span>
+                <span class="font-bold text-slate-700">Apple Pay • mada • Visa</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- درج السلة الجانبي وإتمام الطلب (Cart & Checkout Drawer) -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <!-- الخلفية المعتمة -->
+        <div onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- لوحة السلة -->
+        <aside class="fixed top-0 left-0 h-full w-full max-w-md bg-white shadow-2xl z-10 flex flex-col">
+            <!-- رأس الدرج -->
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+                <div>
+                    <h3 class="font-extrabold text-lg text-slate-900">سلة المشتريات والدفع</h3>
+                    <p class="text-xs text-slate-500">جاهز للربط مع بوابة الدفع في الخطوة التالية</p>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold transition">
+                    ✕
+                </button>
+            </div>
+
+            <!-- محتوى السلة القابل للتمرير -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- قائمة المنتجات المضافة -->
+                <div id="drawerCartItems" class="space-y-3">
+                    <!-- العناصر تظهر هنا -->
+                </div>
+
+                <!-- بيانات العميل الأساسية المطلوبة لبوابة الدفع -->
+                <div id="customerInfoSection" class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+                    <h4 class="text-xs font-extrabold text-slate-700">بيانات المستلم (تُمرر لبوابة الدفع)</h4>
+                    <div class="space-y-2.5">
+                        <input id="customerName" type="text" placeholder="الاسم الكامل" value="سعد القحطاني" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                        <input id="customerPhone" type="tel" placeholder="رقم الجوال (05xxxxxxxx)" value="0551234567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-right focus:outline-none focus:border-indigo-500" dir="ltr">
+                        <input id="customerCity" type="text" placeholder="المدينة" value="الرياض" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-indigo-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ملخص المبلغ وأزرار الدفع (منطقة الربط الفعلي لاحقاً) -->
+            <div class="p-5 bg-slate-50 border-t border-slate-200 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-slate-600">
+                        <span>المجموع الفرعي</span>
+                        <span id="drawerSubtotal" class="font-bold text-slate-900">0.00 ر.س</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>الشحن</span>
+                        <span id="drawerShipping" class="font-bold text-slate-900">0.00 ر.س</span>
+                    </div>
+                    <div class="flex justify-between text-slate-600">
+                        <span>الضريبة (شاملة)</span>
+                        <span id="drawerVat" class="font-bold text-slate-900">0.00 ر.س</span>
+                    </div>
+                    <div class="flex justify-between items-baseline pt-2 border-t border-slate-200">
+                        <span class="font-extrabold text-slate-900">الإجمالي النهائي</span>
+                        <span id="drawerTotal" class="text-xl font-extrabold text-indigo-600">0.00 ر.س</span>
+                    </div>
+                </div>
+
+                <!-- حاوية بوابة الدفع الفعلية (سنحقن فيها Apple Pay SDK في الخطوة القادمة) -->
+                <div id="paymentGatewayContainer" class="space-y-2.5">
+                    <button id="checkoutApplePayBtn" onclick="prepareCheckoutPayload()" class="apple-pay-btn">
+                        <span class="ml-2 text-sm">المتابعة والدفع عبر</span>
+                        <svg class="h-5 w-auto fill-current" viewBox="0 0 165 68">
+                            <path d="M35.6 15.6c2.3-2.8 3.9-6.6 3.5-10.5-3.4.1-7.5 2.2-9.9 5-2.1 2.4-4 6.4-3.5 10.2 3.8.3 7.6-1.9 9.9-4.7zm3.4 5.4c-5.5-.3-10.2 3.1-12.8 3.1-2.6 0-6.6-2.9-10.9-2.9-5.6.1-10.8 3.3-13.7 8.3-5.9 10.2-1.5 25.3 4.2 33.6 2.8 4.1 6.1 8.6 10.5 8.4 4.2-.2 5.8-2.7 10.9-2.7 5.1 0 6.5 2.7 10.9 2.6 4.5-.1 7.4-4.1 10.2-8.2 3.2-4.7 4.5-9.2 4.6-9.5-.1-.1-8.8-3.4-8.9-13.4-.1-8.4 6.8-12.4 7.1-12.6-3.9-5.7-9.9-6.4-12.1-6.1zM78.2 12.1c8.4 0 14.3 5.8 14.3 14.2 0 8.5-6 14.3-14.6 14.3h-9.4v14.8h-6.8V12.1h16.5zm-9.7 22.9h7.8c5.9 0 9.3-3.2 9.3-8.7 0-5.5-3.4-8.6-9.3-8.6h-7.8V35zm26.9 12.3c0-5.5 4.2-8.9 11.7-9.4l8.6-.5v-2.4c0-3.5-2.3-5.6-6.2-5.6-3.5 0-5.8 1.7-6.4 4.4h-6.2c.4-5.7 5.3-9.8 12.8-9.8 7.7 0 12.6 4.1 12.6 10.6v21.8h-6.3v-5.2h-.2c-1.8 3.5-5.7 5.7-10.1 5.7-6.1 0-10.5-3.8-10.5-9.6zm20.3-2.9v-2.5l-7.7.5c-3.9.3-6 1.9-6 4.6 0 2.7 2.3 4.5 5.7 4.5 4.6 0 8-3.1 8-7.1zm16.9 21.8v-5.3c.6.1 1.7.2 2.4.2 3.5 0 5.4-1.5 6.6-5.2l.7-2.1-11.5-31.6h7.2l8 24.8h.2l8-24.8h7l-12 33.4c-2.7 7.6-5.8 10.1-12.5 10.1-.8 0-2.5-.1-3.1-.5z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 max-w-sm w-full pointer-events-none"></div>
+
+    <script>
+        /**
+         * كتالوج منتجات المتجر (بأسعار تجريبية 1 ريال لاختبار الدفع الفعلي)
+         */
+        const STORE_PRODUCTS = [
+            {
+                id: 'PRD-01',
+                name: 'سماعة برو لاسلكية ANC',
+                category: 'audio',
+                categoryLabel: 'الصوتيات',
+                price: 1.00,
+                badge: 'الأكثر مبيعاً',
+                description: 'عزل ضوضاء نشط متطور مع جودة صوت نقية وعلبة شحن لاسلكية.',
+                emoji: '🎧'
+            },
+            {
+                id: 'PRD-02',
+                name: 'شاحن جداري GaN بقوة 65 واط',
+                category: 'power',
+                categoryLabel: 'الشواحن والطاقة',
+                price: 1.00,
+                badge: 'شحن فائق',
+                description: 'منفذين USB-C ومنفذ USB-A لشحن اللابتوب والجوال في وقت واحد.',
+                emoji: '🔌'
+            },
+            {
+                id: 'PRD-03',
+                name: 'بطارية متنقلة MagSafe 10,000mAh',
+                category: 'power',
+                categoryLabel: 'الشواحن والطاقة',
+                price: 1.00,
+                badge: 'مغناطيسي',
+                description: 'تثبيت مغناطيسي قوي لأجهزة آيفون مع شاشة رقمية لنسبة الشحن.',
+                emoji: '🔋'
+            },
+            {
+                id: 'PRD-04',
+                name: 'حامل مكتب ألمنيوم قابل للطي',
+                category: 'accessories',
+                categoryLabel: 'ملحقات ذكية',
+                price: 1.00,
+                badge: null,
+                description: 'تصميم معدني أنيق وثابت مناسب للجوال والأجهزة اللوحية.',
+                emoji: '📱'
+            },
+            {
+                id: 'PRD-05',
+                name: 'مكبر صوت بلوتوث مقاوم للماء',
+                category: 'audio',
+                categoryLabel: 'الصوتيات',
+                price: 1.00,
+                badge: 'مقاوم للماء IP67',
+                description: 'صوت محيطي 360 درجة مثالي للرحلات والاستخدام اليومي.',
+                emoji: '🔊'
+            },
+            {
+                id: 'PRD-06',
+                name: 'حقيبة تنظيم الكابلات والإكسسوارات',
+                category: 'accessories',
+                categoryLabel: 'ملحقات ذكية',
+                price: 1.00,
+                badge: null,
+                description: 'مقاومة للماء مع جيوب داخلية مبطنة لحماية الشواحن والذاكرة.',
+                emoji: '🎒'
+            }
+        ];
+
+        // حالة السلة (محفوظة في localStorage لعدم ضياعها عند تحديث الصفحة)
+        let cart = JSON.parse(localStorage.getItem('store_cart_v1')) || [
+            { productId: 'PRD-01', qty: 1 }
+        ];
+
+        const SHIPPING_FEE = 0.00;
+        const VAT_PERCENT = 0.00;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts('all');
+            renderCart();
+        });
+
+        /**
+         * عرض المنتجات حسب التصنيف
+         */
+        function renderProducts(category) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            const filtered = category === 'all'
+                ? STORE_PRODUCTS
+                : STORE_PRODUCTS.filter(p => p.category === category);
+
+            filtered.forEach(product => {
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden group';
+                card.innerHTML = `
+                    <div>
+                        <div class="relative h-48 bg-slate-100 flex items-center justify-center text-6xl group-hover:scale-105 transition-transform duration-300">
+                            ${product.emoji}
+                            ${product.badge ? `<span class="absolute top-3 right-3 bg-slate-900 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">${product.badge}</span>` : ''}
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-bold text-indigo-600">${product.categoryLabel}</span>
+                            <h3 class="font-extrabold text-slate-900 text-lg mt-1">${product.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${product.description}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-slate-100">
+                        <div>
+                            <span class="text-xl font-extrabold text-slate-900">${product.price.toFixed(2)}</span>
+                            <span class="text-xs font-bold text-slate-500 mr-0.5">ر.س</span>
+                        </div>
+                        <button onclick="addToCart('${product.id}')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <span>+ أضف للسلة</span>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * تفعيل فلتر التصنيفات
+         */
+        function filterCategory(category) {
+            renderProducts(category);
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.toggle('text-indigo-600', btn.dataset.cat === category);
+            });
+
+            document.querySelectorAll('.mobile-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white transition';
+                } else {
+                    btn.className = 'mobile-cat-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition';
+                }
+            });
+        }
+
+        /**
+         * إضافة منتج إلى السلة
+         */
+        function addToCart(productId) {
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ productId, qty: 1 });
+            }
+            saveAndRenderCart();
+            const product = STORE_PRODUCTS.find(p => p.id === productId);
+            showToast(`تمت إضافة "${product.name}" إلى السلة`);
+        }
+
+        /**
+         * تعديل كمية منتج داخل السلة
+         */
+        function updateItemQty(productId, delta) {
+            const index = cart.findIndex(item => item.productId === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem('store_cart_v1', JSON.stringify(cart));
+            renderCart();
+        }
+
+        /**
+         * تحديث واجهة السلة وحساب المبلغ بالريال والهللة (مهم لبوابات الدفع)
+         */
+        function renderCart() {
+            const container = document.getElementById('drawerCartItems');
+            const badge = document.getElementById('cartCountBadge');
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-300">
+                        <p class="text-sm font-bold text-slate-600">سلة المشتريات فارغة</p>
+                        <p class="text-xs text-slate-400 mt-1">أضف منتجات من المتجر للبدء</p>
+                    </div>
+                `;
+                updateSummary(0);
+                return;
+            }
+
+            container.innerHTML = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const product = STORE_PRODUCTS.find(p => p.id === item.productId);
+                if (!product) return;
+
+                subtotal += product.price * item.qty;
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-white';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">
+                            ${product.emoji}
+                        </div>
+                        <div>
+                            <h5 class="text-xs sm:text-sm font-bold text-slate-900 line-clamp-1">${product.name}</h5>
+                            <span class="text-xs text-slate-500">${(product.price * item.qty).toFixed(2)} ر.س</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="updateItemQty('${product.id}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm">-</button>
+                        <span class="w-6 text-center text-xs font-extrabold">${item.qty}</span>
+                        <button onclick="updateItemQty('${product.id}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm">+</button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+
+            updateSummary(subtotal);
+        }
+
+        function updateSummary(subtotal) {
+            const shipping = subtotal > 0 ? SHIPPING_FEE : 0;
+            const vat = (subtotal + shipping) * VAT_PERCENT;
+            const total = subtotal + shipping + vat;
+
+            document.getElementById('drawerSubtotal').textContent = `${subtotal.toFixed(2)} ر.س`;
+            document.getElementById('drawerShipping').textContent = `${shipping.toFixed(2)} ر.س`;
+            document.getElementById('drawerVat').textContent = `${vat.toFixed(2)} ر.س`;
+            document.getElementById('drawerTotal').textContent = `${total.toFixed(2)} ر.س`;
+
+            // حفظ بيانات الطلب الحالية في متغير عام جاهز للربط مع بوابة الدفع في الخطوة التالية
+            window.CURRENT_ORDER_PAYLOAD = {
+                currency: 'SAR',
+                amountSAR: Number(total.toFixed(2)),
+                amountHalalas: Math.round(total * 100), // بوابات الدفع السعودية تطلب المبلغ بالهللة
+                items: cart
+            };
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.toggle('hidden', !open);
+        }
+
+        /**
+         * دالة مبدئية تجهز بيانات الطلب قبل ربط بوابة الدفع الفعلية في الخطوة القادمة
+         */
+        function prepareCheckoutPayload() {
+            if (!window.CURRENT_ORDER_PAYLOAD || window.CURRENT_ORDER_PAYLOAD.amountHalalas <= 0) {
+                showToast('السلة فارغة، أضف منتجاً أولاً.', 'error');
+                return;
+            }
+
+            const customer = {
+                name: document.getElementById('customerName').value.trim(),
+                phone: document.getElementById('customerPhone').value.trim(),
+                city: document.getElementById('customerCity').value.trim()
+            };
+
+            if (!customer.name || !customer.phone) {
+                showToast('يرجى إدخال الاسم ورقم الجوال.', 'error');
+                return;
+            }
+
+            const orderData = {
+                ...window.CURRENT_ORDER_PAYLOAD,
+                customer
+            };
+
+            console.log('Order Payload Ready for Payment Gateway:', orderData);
+            showToast(`الطلب جاهز للربط بقيمة ${orderData.amountSAR} ر.س — ارفع الصفحة على نطاقك وأخبرني بالبوابة لنربطها!`);
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto p-3.5 rounded-xl shadow-lg bg-slate-900 text-white border-r-4 ${type === 'error' ? 'border-rose-500' : 'border-indigo-500'} text-xs sm:text-sm font-medium transition-opacity duration-300`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
